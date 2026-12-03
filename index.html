@@ -47,6 +47,9 @@ h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.05;text-wra
 .left{font-size:13px;font-weight:600;color:var(--coral)}
 .add:disabled{background:var(--line);color:var(--mute);cursor:not-allowed}
 .tag.out{background:#555;color:#fff}
+.sz.now{box-shadow:inset 0 -4px 0 #1f8a4c}
+.key{display:inline-block;width:14px;height:4px;background:#1f8a4c;border-radius:2px;vertical-align:middle}
+.stl{font-size:13px;font-weight:600}.stl.hoy{color:#1f8a4c}.stl.ped{color:var(--mute)}
 .opts{display:flex;flex-wrap:wrap;gap:6px}
 .sz{font:inherit;font-size:14px;min-width:40px;min-height:40px;padding:0 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .sz[aria-pressed=true]{border-color:var(--coral);background:var(--coral);color:#fff}
@@ -165,14 +168,14 @@ function photo(u){u=u.trim();const m=u.match(/drive\.google\.com\/(?:file\/d\/|o
  if(/^https:\/\//.test(u)||/^img\/[\w.\-]+$/.test(u))return u;return ""}
 function color(s){const m=s.match(/^(.*?)\s*(#[0-9a-f]{3,6})$/i);const n=(m?m[1]:s).trim();
  return [n,m?m[2]:(HEX[n.toLowerCase()]||"#b8b0bb")]}
-function sizes(s){return String(s||"").split(/[,;]/).map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(.+?)\s*:\s*(\d+)$/);return m?{s:m[1],n:+m[2]}:{s:x,n:null}})}
+function sizes(s,def){return String(s||"").split(/[,;]/).map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(.+?)\s*:\s*(.+)$/);if(!m)return {s:x,n:null,st:def};const v=m[2].trim();if(/^\d+$/.test(v))return {s:m[1].trim(),n:+v,st:"hoy"};if(/^(p|ped|pedido|sobre pedido)$/i.test(v))return {s:m[1].trim(),n:null,st:"ped"};if(/^(d|disp|disponible)$/i.test(v))return {s:m[1].trim(),n:null,st:"hoy"};return {s:x,n:null,st:def}})}
 function build(rows,cfg){
  CONFIG={tienda:cfg.tienda||"Mi tienda",whatsapp:String(cfg.whatsapp||"").replace(/\D/g,""),cierre:cfg.cierre||"",anticipo:Math.min(100,Math.max(0,parseFloat(cfg.anticipo)||50))};
  PRODUCTS=rows.filter(r=>r[1]&&!/^no$/i.test((r[0]||"").trim())).map((r,i)=>{
   const p=parseFloat(String(r[3]||"").replace(/[^\d.]/g,""));
   const st=/dispon/i.test(r[4]||"")?"hoy":"ped";
-  const sz=sizes(r[5]);const cs=split(r[6]).map(color);
-  return {id:"p"+i+"_"+r[1],n:r[1].trim(),cat:(r[2]||"Otros").trim(),price:isNaN(p)?null:p,st,sizes:sz.length?sz:[{s:"Única",n:null}],
+  const sz=sizes(r[5],st);const cs=split(r[6]).map(color);
+  return {id:"p"+i+"_"+r[1],n:r[1].trim(),cat:(r[2]||"Otros").trim(),price:isNaN(p)?null:p,st,sizes:sz.length?sz:[{s:"Única",n:null,st}],
    colors:cs.length?cs:[["Único","#b8b0bb"]],imgs:split(r[7]).map(photo).filter(Boolean),note:(r[8]||"").trim()}});
  sel={};PRODUCTS.forEach(p=>{const ok=p.sizes.filter(z=>z.n!==0);sel[p.id]={s:ok.length===1?ok[0].s:null,c:0}});
  try{cart=JSON.parse(localStorage.getItem("cart_ropa")||"[]").filter(i=>PRODUCTS.some(p=>p.id===i.id))}catch(e){cart=[]}
@@ -190,20 +193,24 @@ async function load(){
  catch(e){build(FALLBACK_ROWS,FALLBACK_CFG);$("#note").textContent="No se pudo actualizar el catálogo; se muestra la última versión guardada."}}
 
 const isOut=p=>p.sizes.every(z=>z.n===0);
+const live=p=>p.sizes.filter(z=>z.n!==0);
+const pst=p=>{const l=live(p);return l.length&&l.every(z=>z.st==="hoy")?"hoy":l.some(z=>z.st==="hoy")?"mix":"ped"};
+const TAG={hoy:"Disponible hoy",ped:"Sobre pedido",mix:"Hoy en algunas tallas"};
 const inCart=(p,s)=>cart.filter(i=>i.id===p.id&&i.s===s).reduce((a,i)=>a+i.q,0);
 const cats=()=>["Todo","Disponible hoy","Sobre pedido",...new Set(PRODUCTS.map(p=>p.cat))];
 function drawFilters(){$("#filters").innerHTML=cats().map(c=>`<button class="chip" data-f="${esc(c)}" aria-pressed="${c===filter}">${esc(c)}</button>`).join("")}
 function pic(p){const s=sel[p.id],src=p.imgs[s.c]||p.imgs[0];
  return src?`<img src="${esc(src)}" alt="${esc(p.n)}" loading="lazy">`:`<svg viewBox="0 0 200 200" aria-hidden="true"><path fill="${esc(p.colors[s.c][1])}" stroke="rgba(0,0,0,.18)" stroke-width="2" d="M60 40L85 30Q100 42 115 30L140 40L165 70L145 85L135 75L135 165L65 165L65 75L55 85L35 70Z"/></svg>`}
 function drawGrid(){
- const list=PRODUCTS.filter(p=>filter==="Todo"||(filter==="Disponible hoy"&&p.st==="hoy")||(filter==="Sobre pedido"&&p.st==="ped")||p.cat===filter);
+ const list=PRODUCTS.filter(p=>filter==="Todo"||(filter==="Disponible hoy"&&live(p).some(z=>z.st==="hoy"))||(filter==="Sobre pedido"&&live(p).some(z=>z.st==="ped"))||p.cat===filter);
  $("#grid").innerHTML=list.length?list.map(p=>{const s=sel[p.id],out=isOut(p),z=p.sizes.find(x=>x.s===s.s);
   const left=z&&z.n!=null?z.n-inCart(p,z.s):null;
   return `<article class="card" data-id="${esc(p.id)}">
-  <div class="pic" style="background:color-mix(in srgb, ${esc(p.colors[s.c][1])} 22%, var(--card))">${pic(p)}<span class="tag ${out?"out":p.st}">${out?"Agotado":p.st==="hoy"?"Disponible hoy":"Sobre pedido"}</span></div>
+  <div class="pic" style="background:color-mix(in srgb, ${esc(p.colors[s.c][1])} 22%, var(--card))">${pic(p)}<span class="tag ${out?"out":pst(p)==="ped"?"ped":"hoy"}">${out?"Agotado":TAG[pst(p)]}</span></div>
   <div class="info"><h3>${esc(p.n)}</h3><div class="price${p.price==null?" tbd":""}">${pr(p.price)}</div>
   ${p.note?`<div class="lbl">${esc(p.note)}</div>`:""}
-  <div class="lbl">Talla</div><div class="opts">${p.sizes.map(x=>`<button class="sz" data-s="${esc(x.s)}" aria-pressed="${s.s===x.s}" ${x.n===0?"disabled title='Agotada'":""}>${esc(x.s)}</button>`).join("")}</div>
+  <div class="lbl">Talla</div><div class="opts">${p.sizes.map(x=>`<button class="sz${x.st==="hoy"&&x.n!==0&&pst(p)==="mix"?" now":""}" data-s="${esc(x.s)}" aria-pressed="${s.s===x.s}" ${x.n===0?"disabled title='Agotada'":""}>${esc(x.s)}</button>`).join("")}</div>
+  ${z?`<div class="stl ${z.st}">Talla ${esc(z.s)}: ${z.st==="hoy"?"disponible hoy":"sobre pedido, llega en 1 semana"}</div>`:pst(p)==="mix"?`<div class="lbl"><span class="key"></span> Disponible hoy · las demás sobre pedido</div>`:""}
   ${left!=null&&left>0&&left<=2?`<div class="left">¡Quedan ${left}!</div>`:""}
   <div class="lbl">Color: ${esc(p.colors[s.c][0])}</div><div class="opts">${p.colors.map((c,i)=>`<button class="dot" data-c="${i}" style="background:${esc(c[1])}" aria-label="${esc(c[0])}" aria-pressed="${s.c===i}"></button>`).join("")}</div>
   <button class="add" ${out||left===0?"disabled":""}>${out?"Agotado":left===0?"Ya agregaste todas":s.s?"Agregar al pedido":"Elige tu talla"}</button></div></article>`}).join(""):`<p class="empty">No hay prendas en esta sección por ahora.</p>`}
@@ -233,7 +240,7 @@ $("#grid").addEventListener("click",e=>{const card=e.target.closest(".card");if(
  const add=e.target.closest(".add");if(!add||add.disabled)return;
  if(!s.s){card.querySelector(".opts").animate?.([{transform:"translateX(-4px)"},{transform:"translateX(4px)"},{transform:"none"}],{duration:200});return}
  const c=p.colors[s.c][0],ex=cart.find(i=>i.id===p.id&&i.s===s.s&&i.c===c);
- if(ex)ex.q++;else cart.push({id:p.id,n:p.n,price:p.price,st:p.st,s:s.s,c,q:1});
+ if(ex)ex.q++;else cart.push({id:p.id,n:p.n,price:p.price,st:(p.sizes.find(x=>x.s===s.s)||{}).st||"ped",s:s.s,c,q:1});
  drawCart();drawGrid();const b=document.querySelector(`.card[data-id="${CSS.escape(p.id)}"] .add`);
  if(b&&!b.disabled){b.textContent="¡Agregada!";b.classList.add("ok");setTimeout(()=>{b.classList.remove("ok");drawGrid()},1100)}});
 $("#items").addEventListener("click",e=>{const x=e.target.closest("[data-k]");if(!x)return;const i=cart[+x.dataset.k];if(i.q>1)i.q--;else cart.splice(+x.dataset.k,1);drawCart();drawGrid();if(!cart.length)$("#sheet").classList.remove("on")});
