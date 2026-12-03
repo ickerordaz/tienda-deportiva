@@ -130,16 +130,18 @@ const SHEET_ID="1yx4QmajScVgwVEzg-3f9q7nllV3qQIljcP2UlMlDRw8";
 /* Respaldo: se usa si SHEET_ID está vacío o la hoja no responde. */
 const FALLBACK_CFG={tienda:"Tu clóset",whatsapp:"527771042245",cierre:"viernes 10 pm",anticipo:"50"};
 const FALLBACK_ROWS=[
-["SI","Conjunto falda-short con ribete","Conjuntos","","Sobre pedido","S, M, L","Azul marino; Rosa","img/conjunto-falda.jpg; img/conjunto-falda-2.jpg",""],
-["SI","Conjunto top cruzado + leggings","Conjuntos","","Sobre pedido","S, M, L","Gris","img/espalda-cruzada.jpg",""],
-["SI","Chamarra deportiva con cierre","Chamarras","","Sobre pedido","S","Gris; Gris oxford; Frambuesa; Rosa; Amarillo pastel","img/chamarra.jpg",""],
-["SI","Top con ribete","Tops","","Sobre pedido","S, M, L","Negro; Azul marino; Rosa","img/top-ribete.jpg",""],
-["SI","Top halter","Tops","","Sobre pedido","S, M, L","Amarillo","img/top-halter.jpg",""],
-["SI","Pantalón acampanado","Pantalones","","Sobre pedido","S, M, L","Negro; Azul marino; Rosa","img/flare.jpg",""],
-["SI","Playera deportiva","Playeras","","Sobre pedido","S, M, L","Marfil","img/playera.jpg",""],
-["SI","Biker short","Shorts","","Sobre pedido","S, M, L","Rosa","img/biker.jpg",""],
-["SI","Calcetas deportivas altas","Accesorios","","Sobre pedido","Única","Azul; Blanco","img/calcetas.jpg",""]];
-const HEX={"negro":"#1c1c1c","blanco":"#f4f4f4","marfil":"#f1eee6","beige":"#d9c8a9","arena":"#d8c3a0","gris":"#76727a","gris oxford":"#4a4658","azul":"#2f6fb8","azul marino":"#22304f","azul cielo":"#9cc4e8","azul claro":"#8fb0d6","rosa":"#efa9c4","rosa pastel":"#f6c6d8","fucsia":"#d6246e","frambuesa":"#d01e4b","rojo":"#c62828","vino":"#6d1f33","morado":"#5b3a8a","lila":"#b9a3e3","amarillo":"#e8cf4a","amarillo pastel":"#f7d98f","naranja":"#f08a24","coral":"#ff7a6b","verde":"#3f8f5a","verde salvia":"#9fb39a","verde olivo":"#6b6b3a","cafe":"#6b4a35","café":"#6b4a35","moka":"#7a5a48","camel":"#b58a5a"};
+["SI", "Conjunto falda-short con ribete", "Conjuntos", "400", "Sobre pedido", "S, M, L", "Azul marino; Rosa", "img/conjunto-falda.jpg; img/conjunto-falda-2.jpg", "Falda con short integrado"],
+["SI", "Conjunto top cruzado + leggings", "Conjuntos", "", "Sobre pedido", "S, M, L", "Gris", "img/espalda-cruzada.jpg", ""],
+["SI", "Chamarra deportiva con cierre", "Chamarras", "", "Sobre pedido", "S", "Gris; Gris oxford; Frambuesa; Rosa; Amarillo pastel; Lila", "img/chamarra-gris.jpg; img/chamarra-oxford-frambuesa.jpg; img/chamarra-oxford-frambuesa.jpg; img/chamarra.jpg; img/chamarra.jpg; img/chamarra-lila.jpg", ""],
+["SI", "Top con ribete", "Tops", "", "Sobre pedido", "S, M, L", "Negro; Azul marino; Rosa", "img/top-ribete.jpg", ""],
+["SI", "Top espalda cruzada", "Tops", "", "Sobre pedido", "S, M, L", "Blanco; Gris", "img/top-cruzado-blanco.jpg; img/espalda-cruzada.jpg", ""],
+["SI", "Top halter", "Tops", "", "Sobre pedido", "S, M, L", "Amarillo", "img/top-halter.jpg", ""],
+["SI", "Pantalón acampanado", "Pantalones", "", "Sobre pedido", "S, M, L", "Negro; Azul marino; Rosa; Marfil; Gris", "img/flare.jpg; img/flare.jpg; img/flare.jpg; img/flare-marfil.jpg; img/flare-gris.jpg", ""],
+["SI", "Playera deportiva", "Playeras", "", "Sobre pedido", "S, M, L", "Marfil; Azul cielo; Salmón", "img/playera.jpg; img/playeras.jpg; img/playera-salmon.jpg", ""],
+["SI", "Biker short", "Shorts", "", "Sobre pedido", "M, L", "Rosa; Negro; Gris; Azul marino; Verde menta; Morado; Azul cielo", "img/biker.jpg; img/biker-negro.jpg; img/biker-gris.jpg; img/biker-m.jpg; img/biker-l.jpg; img/biker-morado.jpg; img/biker-l.jpg", "Gris solo en M; morado y azul cielo solo en L"],
+["SI", "Short con bolsas laterales", "Shorts", "", "Sobre pedido", "S, M, L", "Negro; Blanco", "img/short-bolsas-negro.jpg; img/short-bolsas-blanco.jpg", "Bolsas a los lados para el celular"],
+["SI", "Calcetas deportivas altas", "Accesorios", "", "Sobre pedido", "Única", "Azul; Blanco", "img/calcetas.jpg", ""]];
+const HEX={"negro":"#1c1c1c","blanco":"#f4f4f4","marfil":"#f1eee6","beige":"#d9c8a9","arena":"#d8c3a0","gris":"#76727a","gris oxford":"#4a4658","azul":"#2f6fb8","azul marino":"#22304f","azul cielo":"#9cc4e8","azul claro":"#8fb0d6","rosa":"#efa9c4","rosa pastel":"#f6c6d8","fucsia":"#d6246e","frambuesa":"#d01e4b","rojo":"#c62828","vino":"#6d1f33","morado":"#5b3a8a","lila":"#b9a3e3","amarillo":"#e8cf4a","amarillo pastel":"#f7d98f","naranja":"#f08a24","coral":"#ff7a6b","verde":"#3f8f5a","verde salvia":"#9fb39a","verde olivo":"#6b6b3a","cafe":"#6b4a35","café":"#6b4a35","moka":"#7a5a48","camel":"#b58a5a","verde menta":"#a9cbbf","menta":"#a9cbbf","salmón":"#f2a08a","salmon":"#f2a08a"};
 
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
