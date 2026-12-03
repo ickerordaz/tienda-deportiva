@@ -165,7 +165,7 @@ function color(s){const m=s.match(/^(.*?)\s*(#[0-9a-f]{3,6})$/i);const n=(m?m[1]
 function sizes(s,def){return String(s||"").split(/[,;]/).map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(.+?)\s*:\s*(.+)$/);if(!m)return {s:x,n:null,st:def};const v=m[2].trim();if(/^\d+$/.test(v))return {s:m[1].trim(),n:+v,st:"hoy"};if(/^(p|ped|pedido|sobre pedido)$/i.test(v))return {s:m[1].trim(),n:null,st:"ped"};if(/^(d|disp|disponible)$/i.test(v))return {s:m[1].trim(),n:null,st:"hoy"};return {s:x,n:null,st:def}})}
 const ORD=["XS","S","M","L","XL","XXL"];
 const skey=(c,z)=>c.trim().toLowerCase()+"|"+z.trim().toUpperCase();
-function parseStock(v){const out=[];split(v).forEach(x=>{const m=x.match(/^(.*\S)\s+(\S+)\s*:\s*(\d+)$/);if(m)out.push({c:m[1].trim(),s:m[2].trim().toUpperCase(),n:+m[3]})});return out.length?out:null}
+function parseStock(v){const out=[];split(v).forEach(x=>{const m=x.match(/^(.*\S)\s+(\S+)\s*:\s*(\d+)$/);if(m)out.push({c:m[1].trim(),s:/^única$/i.test(m[2])?"Única":m[2].trim().toUpperCase(),n:+m[3]})});return out.length?out:null}
 function build(rows,cfg){
  CONFIG={tienda:cfg.tienda||"Mi tienda",whatsapp:String(cfg.whatsapp||"").replace(/\D/g,""),cierre:cfg.cierre||"",anticipo:Math.min(100,Math.max(0,parseFloat(cfg.anticipo)||50))};
  PRODUCTS=rows.filter(r=>r[1]&&!/^no$/i.test((r[0]||"").trim())).map((r,i)=>{

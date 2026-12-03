@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#17121a;--mute:#6b6270;--plum:#2b1838;--coral:#ff5a5f;--green:#1f8a4c;--card:#f6f2f7;--line:#e6dfe8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;padding-bottom:40px}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.1}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.top{background:var(--plum);color:#fff;padding:18px 16px 0;position:sticky;top:0;z-index:3}
+.top h1{font-size:24px}
+.top a{color:#ffd23f;font-size:14px}
+.tabs{display:flex;gap:4px;margin-top:12px}
+.tabs button{flex:1;min-height:44px;border:0;background:transparent;color:#e7dcec;font-weight:600;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:#fff;border-color:var(--coral)}
+.wrap{max-width:720px;margin:0 auto;padding:14px 16px}
+.bar{display:flex;gap:8px;margin-bottom:12px}
+.bar input{flex:1}
+input[type=text],input[type=number],input[type=search],select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-size:16px}
+textarea{min-height:64px;resize:vertical}
+.btn{min-height:46px;padding:0 16px;border:0;border-radius:12px;background:var(--plum);color:#fff;font-weight:600}
+.btn.coral{background:var(--coral)}.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.green{background:var(--green)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{display:flex;gap:12px;align-items:center;padding:10px;border-radius:16px;background:var(--card);border:0;text-align:left;width:100%}
+.item img,.ph{width:64px;height:76px;border-radius:10px;object-fit:cover;background:#e9e2ec;flex:none}
+.item .t{flex:1}.item h3{font-size:16px}.item small{display:block;color:var(--mute);font-size:13px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;margin-top:4px}
+.pill.on{background:#e3f4ea;color:var(--green)}.pill.off{background:#eee;color:#777}
+.ed{position:fixed;inset:0;background:var(--bg);z-index:5;overflow:auto;display:none}
+.ed.on{display:block}
+.edh{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:10px 12px;z-index:2}
+.edh h2{flex:1;font-size:20px}
+.sec{margin:18px 0}.sec>h3{font-size:17px;margin-bottom:8px}
+label.f{display:block;font-size:14px;color:var(--mute);margin-top:10px}
+label.f>input,label.f>select,label.f>textarea{margin-top:4px;color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:12px;background:var(--card);margin-top:10px}
+.sw input{width:24px;height:24px;accent-color:var(--green)}
+.col{display:flex;gap:10px;align-items:center;padding:8px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:8px}
+.col img,.col .ph{width:56px;height:64px}
+.col .cn{flex:1}
+.col .acts{display:flex;flex-direction:column;gap:6px}
+.mini{min-height:36px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 6px 0 12px;border-radius:999px;background:var(--card);font-weight:600}
+.chip button{width:28px;height:28px;border-radius:50%;border:0;background:#e3dbe6}
+.grid{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:6px 4px;text-align:center;font-size:14px}
+th:first-child,td:first-child{text-align:left;font-weight:600;white-space:nowrap}
+.step{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.step button{width:36px;height:40px;border:0;background:var(--card);font-size:20px;font-weight:600}
+.step span{min-width:28px;text-align:center;font-weight:700}
+.step.z span{color:#bbb}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:9;display:none;max-width:90vw}
+.toast.on{display:block}
+.empty{color:var(--mute);padding:24px 0;text-align:center}
+.save{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:10px}
+.save .btn{flex:1}
+.load{padding:40px 0;text-align:center;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1 id="tTitle">Panel de la tienda</h1>
+  <a id="verCat" href="#" target="_blank" rel="noopener">Ver catálogo ↗</a>
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="prendas">Prendas</button>
+    <button role="tab" aria-selected="false" data-tab="ajustes">Ajustes</button>
+  </nav>
+</header>
+
+<main class="wrap" id="vPrendas">
+  <div class="bar">
+    <input type="search" id="q" placeholder="Buscar prenda…" aria-label="Buscar prenda">
+    <button class="btn coral" id="nueva">+ Nueva</button>
+  </div>
+  <div class="chips" id="fil" style="margin-bottom:12px"></div>
+  <div class="list" id="lista"><p class="load">Cargando tu catálogo…</p></div>
+</main>
+
+<main class="wrap" id="vAjustes" hidden>
+  <label class="f">Nombre de la tienda<input type="text" id="aTienda"></label>
+  <label class="f">WhatsApp (con 52, sin espacios)<input type="text" id="aWa" inputmode="numeric"></label>
+  <label class="f">Cierre de pedidos (vacío para ocultar)<input type="text" id="aCierre" placeholder="Ej. viernes 10 pm"></label>
+  <label class="f">Anticipo (%)<input type="number" id="aAnt" min="0" max="100"></label>
+  <div style="margin-top:16px"><button class="btn green" id="gAjustes" style="width:100%">Guardar ajustes</button></div>
+</main>
+
+<section class="ed" id="ed" role="dialog" aria-modal="true" aria-labelledby="edTitle">
+  <div class="edh">
+    <button class="mini" id="edBack" aria-label="Volver">← Volver</button>
+    <h2 id="edTitle">Editar prenda</h2>
+  </div>
+  <div class="wrap">
+    <div class="sw"><span><b>Visible en el catálogo</b><br><small class="hint">Apágalo para ocultarla sin borrarla</small></span><input type="checkbox" id="eActivo"></div>
+    <label class="f">Nombre<input type="text" id="eNombre"></label>
+    <div class="row2">
+      <label class="f">Categoría<input type="text" id="eCat" list="cats"></label>
+      <label class="f">Precio ($)<input type="number" id="ePrecio" inputmode="decimal" min="0" placeholder="Por confirmar"></label>
+    </div>
+    <datalist id="cats"></datalist>
+    <label class="f">Estado<select id="eEstado"><option>Sobre pedido</option><option>Disponible</option></select></label>
+    <label class="f">Nota (opcional)<input type="text" id="eNota" placeholder="Ej. Falda con short integrado"></label>
+
+    <div class="sec">
+      <h3>Colores y fotos</h3>
+      <div id="eCols"></div>
+      <div class="bar"><input type="text" id="nuevoColor" placeholder="Nuevo color, ej. Verde menta"><button class="btn ghost" id="addColor">Agregar</button></div>
+      <input type="file" id="fileIn" accept="image/*" hidden>
+    </div>
+
+    <div class="sec">
+      <h3>Tallas</h3>
+      <div class="chips" id="eTallas"></div>
+      <div class="bar" style="margin-top:8px"><input type="text" id="nuevaTalla" placeholder="Nueva talla, ej. XL"><button class="btn ghost" id="addTalla">Agregar</button></div>
+    </div>
+
+    <div class="sec">
+      <h3>Piezas por color y talla</h3>
+      <div class="sw"><span><b>Controlar piezas</b><br><small class="hint">Solo se podrán pedir las piezas que pongas aquí</small></span><input type="checkbox" id="eStockOn"></div>
+      <div class="grid" id="eGrid"></div>
+      <p class="hint" id="eStockHint"></p>
+    </div>
+  </div>
+  <div class="save">
+    <button class="btn green" id="eGuardar">Guardar cambios</button>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const run=(fn,...a)=>new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...a));
+const ORD=["XS","S","M","L","XL","XXL"];
+const sortT=a=>a.slice().sort((x,y)=>{const i=ORD.indexOf(x),j=ORD.indexOf(y);return (i<0?99:i)-(j<0?99:j)});
+let D={prendas:[],ajustes:{},catalogo:""},cur=null,fotoIdx=-1,filtro="Todas";
+
+function toast(t,ms=2200){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),ms)}
+function err(e){toast("Error: "+(e&&e.message?e.message:e),5000)}
+function imgUrl(u){u=String(u||"").trim();if(!u)return "";const m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
+ if(m)return "https://lh3.googleusercontent.com/d/"+m[1]+"=w300";if(/^img\//.test(u))return D.catalogo+u;return /^https:\/\//.test(u)?u:""}
+const parts=s=>String(s||"").split(/[;\n]/).map(x=>x.trim());
+
+function parse(p){
+ const colores=parts(p.colores).filter(Boolean);const fotos=parts(p.fotos);
+ const stock={};let on=false;
+ parts(p.stock).forEach(x=>{const m=x.match(/^(.*\S)\s+(\S+)\s*:\s*(\d+)$/);if(m){on=true;stock[m[1].trim().toLowerCase()+"|"+m[2].toUpperCase()]=+m[3];
+  if(!colores.some(c=>c.toLowerCase()===m[1].trim().toLowerCase()))colores.push(m[1].trim())}});
+ let tallas=String(p.tallas||"").split(/[,;]/).map(x=>x.split(":")[0].trim()).filter(Boolean).map(x=>/^única$/i.test(x)?"Única":x.toUpperCase());
+ Object.keys(stock).forEach(k=>{const t=k.split("|")[1];if(!tallas.includes(t))tallas.push(t)});
+ return {fila:p.fila,nombreOriginal:p.nombre,activo:!/^no$/i.test(String(p.activo).trim()),nombre:p.nombre,categoria:p.categoria,
+  precio:String(p.precio||"").replace(/[^\d.]/g,""),estado:/dispon/i.test(p.estado)?"Disponible":"Sobre pedido",nota:p.nota,
+  colores:colores.map((c,i)=>({n:c,f:fotos[i]||""})),tallas:sortT([...new Set(tallas)]),stock,stockOn:on,tallasRaw:p.tallas}}
+function total(e){return Object.values(e.stock).reduce((a,b)=>a+b,0)}
+
+function drawList(){
+ const q=$("#q").value.trim().toLowerCase();
+ const cats=["Todas","Visibles","Ocultas",...new Set(D.prendas.map(p=>p.categoria).filter(Boolean))];
+ $("#fil").innerHTML=cats.map(c=>`<button class="mini" data-f="${esc(c)}" style="${c===filtro?"background:var(--ink);color:#fff;border-color:var(--ink)":""}">${esc(c)}</button>`).join("");
+ $("#cats").innerHTML=[...new Set(D.prendas.map(p=>p.categoria).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join("");
+ const list=D.prendas.map((p,i)=>({p,i,e:parse(p)})).filter(({p,e})=>(!q||p.nombre.toLowerCase().includes(q))&&(filtro==="Todas"||(filtro==="Visibles"&&e.activo)||(filtro==="Ocultas"&&!e.activo)||p.categoria===filtro));
+ $("#lista").innerHTML=list.length?list.map(({p,i,e})=>{const f=imgUrl(e.colores[0]&&e.colores[0].f||parts(p.fotos).find(Boolean));
+  return `<button class="item" data-i="${i}">${f?`<img src="${esc(f)}" alt="" loading="lazy">`:`<span class="ph"></span>`}
+  <span class="t"><h3>${esc(p.nombre)}</h3><small>${e.precio?"$"+esc(e.precio):"Precio por confirmar"} · ${esc(e.colores.map(c=>c.n).join(", ")||"Sin colores")}</small>
+  <small>${e.stockOn?total(e)+" piezas":"Sin límite de piezas"} · ${esc(e.estado)}</small>
+  <span class="pill ${e.activo?"on":"off"}">${e.activo?"Visible":"Oculta"}</span></span></button>`}).join(""):`<p class="empty">No hay prendas aquí.</p>`}
+
+function openEd(e){cur=e;$("#edTitle").textContent=e.nombreOriginal?"Editar prenda":"Nueva prenda";
+ $("#eActivo").checked=e.activo;$("#eNombre").value=e.nombre||"";$("#eCat").value=e.categoria||"";$("#ePrecio").value=e.precio||"";
+ $("#eEstado").value=e.estado;$("#eNota").value=e.nota||"";$("#eStockOn").checked=e.stockOn;
+ drawEd();$("#ed").classList.add("on");$("#ed").scrollTop=0}
+function drawEd(){const e=cur;
+ $("#eCols").innerHTML=e.colores.length?e.colores.map((c,i)=>{const f=imgUrl(c.f);return `<div class="col">${f?`<img src="${esc(f)}" alt="">`:`<span class="ph"></span>`}
+  <div class="cn"><input type="text" value="${esc(c.n)}" data-cn="${i}" aria-label="Nombre del color"></div>
+  <div class="acts"><button class="mini" data-foto="${i}">${c.f?"Cambiar foto":"Subir foto"}</button><button class="mini" data-delc="${i}">Quitar</button></div></div>`}).join(""):`<p class="hint">Agrega al menos un color.</p>`;
+ $("#eTallas").innerHTML=e.tallas.map((t,i)=>`<span class="chip">${esc(t)}<button data-delt="${i}" aria-label="Quitar talla ${esc(t)}">×</button></span>`).join("")||`<p class="hint">Agrega al menos una talla.</p>`;
+ const on=$("#eStockOn").checked;e.stockOn=on;
+ if(on&&e.colores.length&&e.tallas.length){
+  $("#eGrid").innerHTML=`<table><thead><tr><th></th>${e.tallas.map(t=>`<th>${esc(t)}</th>`).join("")}</tr></thead><tbody>${e.colores.map(c=>`<tr><td>${esc(c.n)}</td>${e.tallas.map(t=>{const k=c.n.toLowerCase()+"|"+t.toUpperCase(),n=e.stock[k]||0;
+   return `<td><span class="step${n?"":" z"}"><button data-k="${esc(k)}" data-d="-1" aria-label="Quitar una ${esc(c.n)} ${esc(t)}">−</button><span>${n}</span><button data-k="${esc(k)}" data-d="1" aria-label="Agregar una ${esc(c.n)} ${esc(t)}">+</button></span></td>`}).join("")}</tr>`).join("")}</tbody></table>`;
+  $("#eStockHint").textContent=`Total: ${total(e)} piezas. Cuando vendas una, toca −.`}
+ else{$("#eGrid").innerHTML="";$("#eStockHint").textContent=on?"Agrega colores y tallas para poner piezas.":"Se puede pedir cualquier color y talla, sin límite."}}
+
+function serialize(){const e=cur;
+ const cols=e.colores.filter(c=>c.n.trim());
+ const out={fila:e.fila||"",nombreOriginal:e.nombreOriginal||"",activo:$("#eActivo").checked?"SI":"NO",nombre:$("#eNombre").value.trim(),categoria:$("#eCat").value.trim(),
+  precio:$("#ePrecio").value.trim(),estado:$("#eEstado").value,nota:$("#eNota").value.trim(),
+  colores:cols.map(c=>c.n.trim()).join("; "),fotos:cols.map(c=>c.f||"").join("; ").replace(/(;\s*)+$/,""),tallas:e.tallas.join(", ")};
+ if($("#eStockOn").checked){const items=[];cols.forEach(c=>e.tallas.forEach(t=>{const n=e.stock[c.n.toLowerCase()+"|"+t.toUpperCase()]||0;if(n>0)items.push(`${c.n.trim()} ${t}:${n}`)}));
+  if(!items.length&&cols.length&&e.tallas.length)items.push(`${cols[0].n.trim()} ${e.tallas[0]}:0`);out.stock=items.join("; ")}
+ else{out.stock="";out.tallas=e.tallasRaw&&e.tallas.join(", ")===String(e.tallasRaw).split(/[,;]/).map(x=>x.split(":")[0].trim().toUpperCase()).join(", ")?e.tallasRaw:e.tallas.join(", ")}
+ return out}
+
+function readPhoto(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,1200/Math.max(img.width,img.height)),c=document.createElement("canvas");
+ c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.82).split(",")[1])};img.onerror=()=>rej(new Error("No se pudo leer la foto"));img.src=u})}
+
+async function load(){try{D=await run("obtenerDatos");$("#verCat").href=D.catalogo;$("#tTitle").textContent="Panel · "+(D.ajustes.tienda||"tienda");
+ $("#aTienda").value=D.ajustes.tienda||"";$("#aWa").value=D.ajustes.whatsapp||"";$("#aCierre").value=D.ajustes.cierre||"";$("#aAnt").value=D.ajustes.anticipo||"";drawList()}
+ catch(e){$("#lista").innerHTML=`<p class="empty">No se pudo abrir la hoja: ${esc(e.message||e)}<br>Revisa que tengas permiso de Editor.</p>`}}
+
+/* eventos */
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;
+ document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+ $("#vPrendas").hidden=b.dataset.tab!=="prendas";$("#vAjustes").hidden=b.dataset.tab!=="ajustes"});
+$("#q").addEventListener("input",drawList);
+$("#fil").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filtro=b.dataset.f;drawList()});
+$("#lista").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)openEd(parse(D.prendas[+b.dataset.i]))});
+$("#nueva").addEventListener("click",()=>openEd({fila:"",nombreOriginal:"",activo:true,nombre:"",categoria:"",precio:"",estado:"Sobre pedido",nota:"",colores:[],tallas:["S","M","L"],stock:{},stockOn:false,tallasRaw:""}));
+$("#edBack").addEventListener("click",()=>{$("#ed").classList.remove("on")});
+$("#eStockOn").addEventListener("change",drawEd);
+$("#eCols").addEventListener("input",e=>{const i=e.target.dataset.cn;if(i==null)return;const c=cur.colores[+i],old=c.n.toLowerCase(),nw=e.target.value.toLowerCase();
+ Object.keys(cur.stock).forEach(k=>{const [cc,t]=k.split("|");if(cc===old){cur.stock[nw+"|"+t]=cur.stock[k];if(nw!==old)delete cur.stock[k]}});c.n=e.target.value;
+ clearTimeout(drawEd._t);drawEd._t=setTimeout(()=>{const pos=e.target.selectionStart;drawEd();const el=document.querySelector(`[data-cn="${i}"]`);if(el){el.focus();el.setSelectionRange(pos,pos)}},700)});
+$("#eCols").addEventListener("click",e=>{const d=e.target.closest("[data-delc]"),f=e.target.closest("[data-foto]");
+ if(d){const c=cur.colores[+d.dataset.delc];Object.keys(cur.stock).forEach(k=>{if(k.startsWith(c.n.toLowerCase()+"|"))delete cur.stock[k]});cur.colores.splice(+d.dataset.delc,1);drawEd()}
+ if(f){fotoIdx=+f.dataset.foto;$("#fileIn").click()}});
+$("#addColor").addEventListener("click",()=>{const n=$("#nuevoColor").value.trim();if(!n)return;if(cur.colores.some(c=>c.n.toLowerCase()===n.toLowerCase())){toast("Ese color ya está");return}
+ cur.colores.push({n,f:""});$("#nuevoColor").value="";drawEd()});
+$("#addTalla").addEventListener("click",()=>{let t=$("#nuevaTalla").value.trim();if(!t)return;t=/^única$/i.test(t)?"Única":t.toUpperCase();if(cur.tallas.includes(t)){toast("Esa talla ya está");return}
+ cur.tallas=sortT([...cur.tallas,t]);$("#nuevaTalla").value="";drawEd()});
+$("#eTallas").addEventListener("click",e=>{const b=e.target.closest("[data-delt]");if(!b)return;const t=cur.tallas[+b.dataset.delt];
+ Object.keys(cur.stock).forEach(k=>{if(k.endsWith("|"+t.toUpperCase()))delete cur.stock[k]});cur.tallas.splice(+b.dataset.delt,1);drawEd()});
+$("#eGrid").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;cur.stock[k]=Math.max(0,(cur.stock[k]||0)+(+b.dataset.d));drawEd()});
+$("#fileIn").addEventListener("change",async e=>{const file=e.target.files[0];e.target.value="";if(!file||fotoIdx<0)return;
+ const i=fotoIdx;toast("Subiendo foto…",60000);try{const b64=await readPhoto(file);const url=await run("subirFoto",b64,"image/jpeg",($("#eNombre").value||"prenda")+" - "+cur.colores[i].n+".jpg");
+ cur.colores[i].f=url;drawEd();toast("Foto lista. No olvides guardar.")}catch(er){err(er)}});
+$("#eGuardar").addEventListener("click",async()=>{const o=serialize();if(!o.nombre){toast("Ponle nombre a la prenda");return}
+ const b=$("#eGuardar");b.disabled=true;b.textContent="Guardando…";
+ try{const r=await run("guardarPrenda",o);o.fila=r.fila;const p={fila:r.fila,activo:o.activo,nombre:o.nombre,categoria:o.categoria,precio:o.precio,estado:o.estado,tallas:o.tallas,colores:o.colores,fotos:o.fotos,nota:o.nota,stock:o.stock};
+  const k=D.prendas.findIndex(x=>x.fila===r.fila);if(k>=0)D.prendas[k]=p;else D.prendas.push(p);
+  $("#ed").classList.remove("on");drawList();toast("Guardado ✓ El catálogo se actualiza en 1–2 min.",3500)}
+ catch(er){err(er)}finally{b.disabled=false;b.textContent="Guardar cambios"}});
+$("#gAjustes").addEventListener("click",async()=>{const b=$("#gAjustes");b.disabled=true;
+ try{await run("guardarAjustes",{tienda:$("#aTienda").value.trim(),whatsapp:$("#aWa").value.replace(/\D/g,""),cierre:$("#aCierre").value.trim(),anticipo:$("#aAnt").value.trim()});toast("Ajustes guardados ✓")}
+ catch(er){err(er)}finally{b.disabled=false}});
+load();
+}
+</script>
+</body>
+</html>
